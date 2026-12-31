@@ -28,7 +28,7 @@ const formatTime = (value) => {
 };
 const initials = (name) => (name || 'P').split(/[\s@]/).filter(Boolean).slice(0,2).map(v=>v[0]).join('').toUpperCase();
 const pageFromPath = (path) => {
-  if (path === '/login' || path === '/register' || path === '/verify-phone') return 'auth';
+  if (path === '/login' || path === '/register') return 'auth';
   if (path === '/dashboard') return 'dashboard';
   if (path === '/practice' || path === '/exam') return 'practice';
   if (path === '/results' || path === '/results/review') return 'results';
@@ -115,7 +115,6 @@ function App() {
     const onPopState = () => {
       const path = window.location.pathname;
       if (path === '/register') setAuthMode('signup');
-      else if (path === '/verify-phone') setAuthMode('verify');
       else if (path === '/login') setAuthMode('login');
       if (path === '/exam') {
         window.history.replaceState({page:'practice'}, '', '/practice');
@@ -416,7 +415,6 @@ function App() {
     </section>
     <section className="auth-form-side">
       <div className="auth-card">
-        <>
           <div className="auth-topline"><span className="eyebrow">{authMode==='signup'?'GET STARTED':'WELCOME BACK'}</span><span className="secure-label"><LockKeyhole size={12}/> SECURE SIGN-IN</span></div>
           <h2>{authMode==='signup'?'Create your account':'Sign in to Phantom'}</h2>
           <p className="muted">{authMode==='signup'?'Keep your exam history and progress in one place.':'Your preparation dashboard is right where you left it.'}</p>
@@ -431,7 +429,6 @@ function App() {
           </form>
           <p className="auth-switch">{authMode==='signup'?'Already have an account?':'New here?'} <button onClick={()=>{const next=authMode==='signup'?'login':'signup';setAuthMode(next);navigate('auth',next==='signup'?'/register':'/login');}}>{authMode==='signup'?'Sign in':'Create an account'}</button></p>
           <p className="auth-footnote">Independent study platform. Your password is handled by Supabase Auth.</p>
-        </>}
       </div>
       <div className="auth-bottom"><span>PHANTOM CBT V2</span><OwnerSignature/></div>
     </section>
