@@ -1,17 +1,32 @@
 # PHANTOM JAMB CBT V2
 
-An independent, responsive UTME practice platform by Oreoluwa (phantomoxo4). Built with React, Vite and Supabase.
+An independent UTME practice platform by **Oreoluwa (phantomoxo4)**. Built with React, Vite and Supabase.
 
-## V2 features
-- Realistic CBT interface with countdown, answer palette, review flags and keyboard navigation
-- Subject combinations with compulsory Use of English
-- Quick practice mode and a guarded 180-question / 120-minute full mock mode
-- Score breakdown, explanations and saved candidate history
+## Real page URLs
+- `/` — Home
+- `/login` — Sign in
+- `/register` — Create an account
+- `/verify-phone` — Phone verification
+- `/dashboard` — Candidate overview
+- `/practice` — Subject selection and practice modes
+- `/exam` — Active CBT session (an active session is held in memory)
+- `/results` — Practice history
+- `/account` — Candidate account
+- `/about` — About Phantom CBT
+- `/help` — Candidate help
+
+Vercel rewrites unknown page paths to the React entry point, which reads the requested path and renders the matching page. This is the normal single-entry React deployment pattern; the pages still have distinct URLs and can be opened directly.
+
+## Features
+- Real route-based pages with browser back/forward support
+- Responsive landing page with real Unsplash study photography
 - Email/password and phone/password authentication
-- Google OAuth integration with a clear setup message when the provider is disabled
-- Responsive candidate dashboard, progress summaries and result history
+- Google OAuth integration with clear setup guidance if the provider is disabled
+- Timed CBT practice, question palette, answer flags and keyboard shortcuts
+- Quick practice and a guarded 180-question / 120-minute mock mode
+- Score review, explanations and saved candidate history
 - Supabase Row Level Security for private exam attempts
-- Persistent creator credit: **Made by Oreoluwa (phantomoxo4)**
+- Creator signature: **Made by Oreoluwa (phantomoxo4)**
 
 ## Run locally
 1. Install Node.js 20 or newer.
@@ -21,7 +36,15 @@ An independent, responsive UTME practice platform by Oreoluwa (phantomoxo4). Bui
 5. Run `npm run dev`.
 
 ## Supabase setup
-See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md). The starter questions are original demonstration questions, not official JAMB past questions. Add only question material you are authorised to reproduce and distribute.
+See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md). Google OAuth and phone OTP require provider credentials/configuration in Supabase. Never place a Supabase service-role key in a Vite/browser environment variable.
+
+## Question bank
+The starter bank contains original demonstration questions, not official JAMB past questions. Add only material you are authorised to reproduce and distribute. Full mock mode requires 60 Use of English questions and 40 questions for each selected subject.
+
+## Image credits
+The study photography is sourced from Unsplash:
+- [People studying at long tables in a modern library](https://unsplash.com/photos/people-studying-at-long-tables-in-a-modern-library-Qzn1_t80vjI)
+- [Student working on a laptop in a library](https://unsplash.com/photos/someone-is-typing-on-a-laptop-keyboard-Kkh9CwrFFR8)
 
 ## Deployment
 Vercel build command: `npm run build`
@@ -30,4 +53,4 @@ Required environment variables:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
 
-This is an independent practice tool and is not affiliated with, endorsed by, or operated by JAMB.
+This is an independent preparation tool and is not affiliated with or endorsed by JAMB.
