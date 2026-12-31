@@ -15,6 +15,11 @@ const SUBJECTS = new Set([
 ]);
 
 const LETTERS = ['A','B','C','D'];
+const ALOC_SUBJECT_NAMES = {
+  'Use of English':'english',
+  'Accounting':'financial accounting',
+  'Christian Religious Studies':'crk'
+};
 
 function optionText(options, letter, index) {
   if (Array.isArray(options)) {
@@ -48,7 +53,8 @@ function normaliseQuestion(item, requestedSubject) {
   ]));
   const correct = answerLetter(item.correctAnswer ?? item.correct_answer ?? item.answer,rawOptions);
   if (!question || LETTERS.some(letter=>!options[letter]) || !correct || !item.id) return null;
-  const year = Number.isInteger(Number(item.year)) ? Number(item.year) : null;
+  const yearValue = item.year ?? null;
+  const year = yearValue !== null && yearValue !== '' && Number.isInteger(Number(yearValue)) ? Number(yearValue) : null;
   const source = item.provenance?.contentSource || 'historical';
   return {
     id:`aloc-${String(item.id)}`,
@@ -106,7 +112,7 @@ export default async function handler(req,res) {
     if (cursor.length > 2048) return res.status(400).json({error:'The pagination cursor is invalid.'});
 
     const url = new URL(`${baseUrl}/questions`);
-    url.searchParams.set('subject',subject.toLowerCase());
+    url.searchParams.set('subject',ALOC_SUBJECT_NAMES[subject] || subject.toLowerCase());
     url.searchParams.set('examType','jamb');
     url.searchParams.set('country','NG');
     url.searchParams.set('contentSource','historical');
@@ -115,7 +121,7 @@ export default async function handler(req,res) {
     if (cursor) url.searchParams.set('cursor',cursor);
 
     const controller = new AbortController();
-    const timeout = setTimeout(()=>controller.abort(),12000);
+    const timeout = setTimeout(()=>controller.abort(),8000);
     let upstream;
     try {
       upstream = await fetch(url,{
