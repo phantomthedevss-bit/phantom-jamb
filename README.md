@@ -6,7 +6,6 @@ An independent UTME practice platform by **Oreoluwa (phantomoxo4)**. Built with 
 - `/` — Home
 - `/login` — Sign in
 - `/register` — Create an account
-- `/verify-phone` — Phone verification
 - `/dashboard` — Candidate overview
 - `/practice` — Subject selection and practice modes
 - `/exam` — Active CBT session (an active session is held in memory)
@@ -20,8 +19,9 @@ Vercel rewrites unknown page paths to the React entry point, which reads the req
 ## Features
 - Real route-based pages with browser back/forward support
 - Responsive landing page with real Unsplash study photography
-- Email/password and phone/password authentication
-- Google OAuth integration with clear setup guidance if the provider is disabled
++ Email/password authentication
++ Email confirmation redirects directly to the Phantom JAMB dashboard
++ Password reset returns to the Phantom JAMB login route
 - Timed CBT practice, question palette, answer flags and keyboard shortcuts
 - Quick practice and a guarded 180-question / 120-minute mock mode
 - Score review, explanations and saved candidate history
@@ -36,7 +36,7 @@ Vercel rewrites unknown page paths to the React entry point, which reads the req
 5. Run `npm run dev`.
 
 ## Supabase setup
-See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md). Google OAuth and phone OTP require provider credentials/configuration in Supabase. Never place a Supabase service-role key in a Vite/browser environment variable.
+See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md). Email confirmation requires the Phantom JAMB dashboard URL to be added to Supabase's Auth redirect allow list. Never place a Supabase service-role key in a Vite/browser environment variable.
 
 ## Question bank
 The starter bank contains original demonstration questions, not official JAMB past questions. Add only material you are authorised to reproduce and distribute. Full mock mode requires 60 Use of English questions and 40 questions for each selected subject.
@@ -52,5 +52,6 @@ Output directory: `dist`
 Required environment variables:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
+- `VITE_SITE_URL`
 
 This is an independent preparation tool and is not affiliated with or endorsed by JAMB.
