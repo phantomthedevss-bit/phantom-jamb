@@ -1,0 +1,71 @@
+// Original demonstration questions for Phantom JAMB CBT V2.
+// These are not official JAMB past questions. Import only content you are authorised to publish.
+export const otherSubjects = [
+  'Mathematics','Biology','Chemistry','Physics','Government','Economics',
+  'Commerce','Geography','Literature-in-English','Christian Religious Studies',
+  'Agricultural Science','Accounting'
+];
+
+const make = (id, subject, topic, question, A, B, C, D, correct, explanation) => ({
+  id, subject, topic, question, options:{A,B,C,D}, correct_option:correct,
+  explanation, source_label:'Phantom original practice question', year:null, is_published:true
+});
+
+export const starterQuestions = [
+make('eng-001','Use of English','Grammar','Choose the option that best completes the sentence: Neither the teacher nor the students _____ present.','was','were','is','has','B','With neither…nor, the verb agrees with the nearer subject. Students is plural, so use were.'),
+make('eng-002','Use of English','Vocabulary','Choose the word nearest in meaning to “meticulous”.','Careless','Thorough','Impatient','Ordinary','B','Meticulous means showing great attention to detail; thorough is the closest option.'),
+make('eng-003','Use of English','Punctuation','Identify the correctly punctuated sentence.','“Where are you going”? she asked.','“Where are you going?” she asked.','Where are you going,” she asked?','“Where are you going”, she asked?','B','The question mark belongs inside the quotation marks because it is part of the quoted question.'),
+make('eng-004','Use of English','Comprehension','A writer who presents both sides of an argument is being _____.','biased','objective','hostile','sarcastic','B','An objective writer tries to present information fairly rather than favouring one side.'),
+make('eng-005','Use of English','Grammar','The committee _____ submitted its report.','have','has','are','were','B','Committee is treated as a singular collective noun in this sentence.'),
+make('eng-006','Use of English','Vocabulary','The opposite of “scarce” is _____.','rare','limited','abundant','insufficient','C','Abundant means available in large quantities, the opposite of scarce.'),
+make('eng-007','Use of English','Grammar','Choose the correct option: She has lived in Akure _____ 2021.','for','since','during','from','B','Since is used with a point in time; for is used with a duration.'),
+make('eng-008','Use of English','Vocabulary','Choose the word nearest in meaning to “reluctant”.','Unwilling','Excited','Certain','Careless','A','Reluctant means hesitant or unwilling to do something.'),
+make('mat-001','Mathematics','Algebra','Solve for x: 3x + 7 = 22.','3','4','5','6','C','Subtract 7 from both sides: 3x = 15. Divide by 3 to get x = 5.'),
+make('mat-002','Mathematics','Geometry','The sum of the interior angles of a triangle is _____.','90°','180°','270°','360°','B','The interior angles of a Euclidean triangle add up to 180 degrees.'),
+make('mat-003','Mathematics','Fractions','Evaluate 2/3 + 1/6.','1/2','2/9','5/6','1','C','Use denominator 6: 2/3 = 4/6. Then 4/6 + 1/6 = 5/6.'),
+make('mat-004','Mathematics','Percentage','What is 15% of 200?','15','20','30','40','C','15% of 200 is 0.15 × 200 = 30.'),
+make('bio-001','Biology','Cell Biology','Which organelle is primarily responsible for aerobic respiration?','Ribosome','Mitochondrion','Golgi body','Lysosome','B','Mitochondria are the main site of aerobic respiration and ATP production.'),
+make('bio-002','Biology','Ecology','An organism that makes its own food using light energy is a _____.','consumer','decomposer','producer','parasite','C','Producers, such as green plants, make organic food using photosynthesis.'),
+make('bio-003','Biology','Genetics','The basic unit of heredity is the _____.','tissue','gene','organ','enzyme','B','A gene is a segment of DNA that carries hereditary information.'),
+make('bio-004','Biology','Human Biology','Which blood component is mainly responsible for clotting?','Red blood cells','White blood cells','Platelets','Plasma water','C','Platelets help form clots and reduce blood loss after injury.'),
+make('chem-001','Chemistry','Atomic Structure','The atomic number of an element is equal to the number of _____.','neutrons','protons','nucleons','shells','B','Atomic number is defined by the number of protons in the nucleus.'),
+make('chem-002','Chemistry','Acids and Bases','A solution with pH 3 is best described as _____.','acidic','neutral','alkaline','saturated','A','A pH below 7 indicates an acidic solution.'),
+make('chem-003','Chemistry','Periodic Table','Elements in the same group of the periodic table generally have the same number of _____.','neutron shells','valence electrons','isotopes','nucleons','B','For main-group elements, members of the same group share the same number of valence electrons.'),
+make('chem-004','Chemistry','Chemical Bonding','A bond formed by transfer of electrons is called _____.','covalent','metallic','ionic','hydrogen','C','Ionic bonding involves electron transfer, producing oppositely charged ions.'),
+make('phy-001','Physics','Mechanics','The SI unit of force is the _____.','joule','newton','watt','pascal','B','Force is measured in newtons (N) in the SI system.'),
+make('phy-002','Physics','Waves','The number of complete oscillations per second is called _____.','amplitude','wavelength','frequency','period','C','Frequency is the number of cycles or oscillations completed each second.'),
+make('phy-003','Physics','Electricity','Ohm’s law is commonly written as _____.','V = IR','P = IV²','F = ma²','W = mg²','A','Ohm’s law states that potential difference equals current multiplied by resistance.'),
+make('phy-004','Physics','Energy','The energy possessed by a moving body is _____.','potential energy','chemical energy','kinetic energy','nuclear energy','C','Kinetic energy is the energy of motion.'),
+make('gov-001','Government','Political Concepts','The principle that government power is divided among different arms is _____.','federal character','separation of powers','popular sovereignty','collective responsibility','B','Separation of powers distributes legislative, executive and judicial functions.'),
+make('gov-002','Government','Constitution','A constitution is best described as _____.','a party manifesto','the fundamental law of a state','a court judgment','an annual budget','B','A constitution establishes the structure, powers and rules of government.'),
+make('gov-003','Government','Democracy','In a representative democracy, citizens generally exercise political power by _____.','military command','electing representatives','inheriting public office','avoiding elections','B','Citizens choose representatives to make decisions on their behalf.'),
+make('gov-004','Government','Citizenship','The right to vote in an election is known as _____.','franchise','immunity','diplomacy','censorship','A','Franchise is the legal right to vote.'),
+make('eco-001','Economics','Basic Concepts','The basic economic problem arises because resources are _____.','unlimited','scarce relative to wants','always free','equally distributed','B','Scarcity exists because resources are limited while human wants are numerous.'),
+make('eco-002','Economics','Demand and Supply','According to the law of demand, quantity demanded usually _____ as price rises, all else equal.','increases','decreases','stays unlimited','doubles','B','The law of demand describes an inverse relationship between price and quantity demanded.'),
+make('eco-003','Economics','Production','Which of the following is a factor of production?','advertising','land','inflation','taxation','B','Land is one of the traditional factors of production, alongside labour, capital and enterprise.'),
+make('eco-004','Economics','Markets','A market with only one seller is called a _____.','monopoly','duopoly','perfect competition','monopsony','A','A monopoly is a market structure with a single seller and no close substitute.'),
+make('com-001','Commerce','Trade','Trade between two or more countries is called _____.','retail trade','home trade','foreign trade','barter only','C','Foreign or international trade involves exchange across national borders.'),
+make('com-002','Commerce','Business Documents','Which document is commonly sent by a seller to request payment for goods supplied?','invoice','receipt','cheque','catalogue','A','An invoice records goods or services supplied and the amount payable.'),
+make('com-003','Commerce','Transport','The mode of transport often suited to bulky goods over long inland distances is _____.','rail','motorcycle','bicycle','air taxi','A','Rail transport can move large quantities of bulky goods efficiently over land.'),
+make('com-004','Commerce','Insurance','The amount paid by an insured person to an insurer is the _____.','dividend','premium','commission','tariff','B','A premium is the payment made for insurance cover.'),
+make('geo-001','Geography','Weather','The instrument used to measure atmospheric pressure is a _____.','thermometer','barometer','hygrometer','anemometer','B','A barometer measures atmospheric pressure.'),
+make('geo-002','Geography','Map Reading','Lines joining places of equal height above sea level are called _____.','isobars','isotherms','contours','isohyets','C','Contour lines join points of equal elevation.'),
+make('geo-003','Geography','Earth Science','The outermost solid layer of the Earth is the _____.','core','mantle','crust','inner core','C','The crust is Earth’s thin, outermost solid layer.'),
+make('geo-004','Geography','Climate','The long-term average weather condition of a place is its _____.','season','climate','forecast','humidity','B','Climate describes typical weather patterns over a long period.'),
+make('lit-001','Literature-in-English','Literary Devices','A comparison using “like” or “as” is a _____.','metaphor','simile','irony','pun','B','A simile compares two unlike things explicitly using like or as.'),
+make('lit-002','Literature-in-English','Drama','A speech by a character alone on stage, revealing private thoughts, is a _____.','dialogue','soliloquy','chorus','aside','B','A soliloquy lets an audience hear a character’s thoughts when alone.'),
+make('lit-003','Literature-in-English','Poetry','The regular pattern of stressed and unstressed syllables in poetry is _____.','plot','meter','setting','rhyme scheme','B','Meter is the rhythmic pattern created by stressed and unstressed syllables.'),
+make('lit-004','Literature-in-English','Prose','The sequence of events in a story is its _____.','theme','plot','tone','diction','B','Plot is the arrangement of events in a narrative.'),
+make('crs-001','Christian Religious Studies','Bible Knowledge','In the New Testament, the four Gospels are Matthew, Mark, Luke and _____.','Acts','John','Romans','Hebrews','B','John is the fourth Gospel in the New Testament.'),
+make('crs-002','Christian Religious Studies','Bible Knowledge','The parable of the Good Samaritan is recorded in the Gospel of _____.','Matthew','Mark','Luke','John','C','The parable is found in Luke 10:25–37.'),
+make('crs-003','Christian Religious Studies','Old Testament','Who led the Israelites out of Egypt according to the biblical account?','Joshua','Moses','David','Solomon','B','The Exodus narrative presents Moses as the leader who guided the Israelites out of Egypt.'),
+make('crs-004','Christian Religious Studies','New Testament','The first four books of the New Testament are known as the _____.','Epistles','Gospels','Prophets','Wisdom books','B','Matthew, Mark, Luke and John are the four Gospels.'),
+make('agr-001','Agricultural Science','Soil Science','The soil layer with the greatest accumulation of humus is commonly the _____.','topsoil','bedrock','parent rock','subsoil only','A','Topsoil usually contains the greatest concentration of organic matter and biological activity.'),
+make('agr-002','Agricultural Science','Crop Production','The process of loosening and turning the soil before planting is _____.','harvesting','tillage','irrigation','threshing','B','Tillage prepares soil for planting by loosening and turning it.'),
+make('agr-003','Agricultural Science','Animal Husbandry','Animals kept mainly for milk production are described as _____.','dairy animals','draught animals','game animals','poultry litter','A','Dairy animals are reared primarily for milk.'),
+make('agr-004','Agricultural Science','Farm Management','The money value of output less total production cost is the farm’s _____.','gross weight','profit','acreage','yield alone','B','Profit is revenue minus the total cost of production.'),
+make('acc-001','Accounting','Bookkeeping','The accounting equation is _____.','Assets = Liabilities + Capital','Assets = Expenses - Income','Capital = Assets + Liabilities','Income = Assets + Drawings','A','The basic accounting equation is Assets = Liabilities + Owner’s Equity (Capital).'),
+make('acc-002','Accounting','Accounts','A record of money received and paid is commonly kept in a _____.','cash book','catalogue','delivery note','ledger card only','A','A cash book records cash and bank receipts and payments.'),
+make('acc-003','Accounting','Financial Statements','A statement showing assets, liabilities and capital at a particular date is a _____.','income statement','statement of financial position','cash receipt','sales day book','B','The statement of financial position reports assets, liabilities and equity at a date.'),
+make('acc-004','Accounting','Bookkeeping','An amount owed by a customer to a business is called a _____.','creditor','debtor','capital reserve','fixed asset','B','A debtor or receivable is a customer who owes the business money.')
+];
