@@ -273,3 +273,120 @@
 .aloc-status b{color:#284c34;font:700 13px var(--display)}
 .aloc-note{margin:10px 0 0;color:#98a49a;font-size:8px;line-height:1.65}
 @media(max-width:680px){.aloc-panel{padding:15px}.aloc-panel-heading{display:block}.aloc-panel-heading .past-library-credit{display:inline-block;margin-top:10px}.aloc-controls{grid-template-columns:1fr 1fr}.aloc-search-btn{grid-column:1/-1;width:100%}.aloc-status{align-items:flex-start;flex-direction:column}}
+
+
+/* PHANTOM CBT readability pass — larger type and easier touch targets */
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:15px;line-height:1.55}
+p{line-height:1.65}
+
+/* Navigation and common controls */
+.nav button,.signin-link,.account-chip,.text-play,.secondary-btn,.inline-link,.primary-btn,.lime-btn,.side-nav,.signout-link,.support-card button,.toast{font-size:13px}
+.nav button,.signin-link,.primary-btn,.lime-btn,.secondary-btn,.side-nav,.signout-link,.aloc-search-btn,.test-mode-card .full-btn,.modal-actions button{min-height:42px}
+.inline-link{min-height:32px}
+.hero-tag{font-size:10px}.hero-tag span{font-size:9px}.hero-micro{font-size:11px}
+.preview-choice{font-size:13px}.floating-card b{font-size:12px}.floating-card small{font-size:11px}
+.quick-stats span{font-size:12px}.feature-grid p,.dark-callout p{font-size:13px;line-height:1.7}
+.site-footer>span{font-size:11px}.back-home{font-size:12px}
+.auth-perks span,.muted{font-size:12px}.provider-help>b{font-size:12px}
+.provider-help p,.provider-help a{font-size:12px;line-height:1.65}.provider-help code{font-size:11px}
+.form-stack label{font-size:12px}.form-stack input{font-size:15px;min-height:46px}
+.label-line .inline-link{font-size:12px}.auth-switch,.auth-switch button{font-size:12px}
+.auth-footnote{font-size:10px;line-height:1.6}
+
+/* Candidate workspace */
+.candidate-card b{font-size:12px}.candidate-card small{font-size:10px}
+.side-section-label{font-size:9px}.side-nav{font-size:13px;padding:11px 12px}
+.support-card b{font-size:12px}.support-card p{font-size:11px;line-height:1.6}
+.support-card button,.signout-link{font-size:12px}
+.workspace-heading p{font-size:13px;line-height:1.6}
+.workspace-heading .primary-btn{font-size:13px;min-height:44px}
+.welcome-banner p{font-size:13px;line-height:1.65}
+.welcome-banner .lime-btn{font-size:13px;min-height:44px}
+.metric-card>span{font-size:12px}.metric-card small{font-size:11px}
+.panel-heading p{font-size:11px}.activity-copy b{font-size:12px}.activity-copy span{font-size:11px}
+.empty-activity>b{font-size:13px}.empty-activity>span{font-size:12px;line-height:1.6}
+.routine-step b{font-size:12px}.routine-step p{font-size:11px;line-height:1.6}
+.selection-head h2{font-size:15px}.selection-head p{font-size:12px;line-height:1.6}
+.selection-counter span{font-size:9px}.compulsory-chip{font-size:10px}
+.subject-tile{min-height:86px;padding:12px}.subject-tile b{font-size:12px;line-height:1.35}
+.subject-tile small{font-size:11px;line-height:1.4}.subject-index{font-size:10px}
+.test-mode-card>p{font-size:13px;line-height:1.65;min-height:42px}
+.mode-details span{font-size:11px}.test-mode-card .full-btn{font-size:12px;line-height:1.35;padding:11px 12px}
+.mode-footnote{font-size:11px;line-height:1.5}
+.question-source-note b,.account-note b{font-size:12px}
+.question-source-note p,.account-note p{font-size:12px;line-height:1.65}
+.history-row{font-size:11px}.history-row>div b{font-size:12px}.history-row>div small{font-size:10px}
+.account-info p{font-size:12px}
+
+/* CBT exam: question text and answer controls are the priority */
+.cbt-header-brand b{font-size:13px}.cbt-header-brand small{font-size:9px}
+.cbt-session-label{font-size:10px}.cbt-timer{font-size:14px}
+.cbt-exit{font-size:11px;min-height:40px}
+.cbt-details>div>span{font-size:10px}.cbt-details>div>b{font-size:12px}
+.cbt-progress-copy span{font-size:10px}.cbt-progress-copy b{font-size:11px}
+.cbt-question-title .eyebrow{font-size:10px}.review-flag{font-size:12px;min-height:40px}
+.cbt-prompt{font-size:18px;line-height:1.75}
+.cbt-option{font-size:15px;line-height:1.5;min-height:58px;padding:12px 15px}
+.option-key{font-size:12px;width:30px;height:30px;flex-shrink:0}
+.cbt-controls .primary-btn,.cbt-controls .secondary-btn,.cbt-controls .finish-session{font-size:12px;min-height:44px}
+.navigator-heading small{font-size:11px}.palette-legend{font-size:10px;line-height:1.5}
+.palette-section-title{font-size:10px}.navigator-bottom>button{font-size:11px;min-height:40px}
+.cbt-footer{font-size:9px;line-height:1.5}.submit-modal>p{font-size:13px;line-height:1.65}
+.submit-summary span{font-size:11px}.modal-actions button{font-size:12px}
+.results-title p{font-size:13px}.score-main>p{font-size:12px;line-height:1.65}
+.score-detail-grid span{font-size:10px}.review-section-heading p{font-size:12px}
+.review-section-heading .primary-btn{font-size:12px}
+.review-question-text{font-size:15px;line-height:1.7}
+.review-answer{font-size:12px;line-height:1.55}
+.answer-explanation p{font-size:13px;line-height:1.7}
+
+/* Information, help and question-source panels */
+.information-hero p{font-size:14px;line-height:1.75}
+.information-feature p{font-size:13px;line-height:1.75}
+.information-cards p{font-size:12px;line-height:1.65}
+.image-credit{font-size:10px}.faq-list article>b{font-size:13px}
+.faq-list article p{font-size:13px;line-height:1.7}
+.faq-list article a{font-size:12px;min-height:32px}.help-bottom>span{font-size:13px}
+.past-library-heading .eyebrow{font-size:9px}.past-library-heading h2{font-size:20px}
+.past-library-heading p{font-size:13px;line-height:1.65}
+.past-question-card{min-height:62px;padding:13px}
+.past-question-copy b{font-size:12px;line-height:1.4}.past-question-copy small{font-size:11px}
+.past-library-note{font-size:11px;line-height:1.65}
+.aloc-panel-heading h2{font-size:21px}.aloc-panel-heading p{font-size:13px;line-height:1.65}
+.aloc-field{font-size:12px}
+.aloc-field input,.aloc-field select{font-size:14px;min-height:46px}
+.aloc-search-btn{font-size:12px}.aloc-status{font-size:12px;line-height:1.5}
+.aloc-note{font-size:11px;line-height:1.65}
+
+@media(max-width:760px){
+  .workspace-main{padding:22px 16px 30px}
+  .workspace-heading{align-items:flex-start;flex-direction:column;gap:12px}
+  .workspace-heading .primary-btn{width:100%}
+  .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .subject-tile{min-height:88px}
+  .test-mode-grid{grid-template-columns:1fr}
+  .test-mode-card>p{min-height:0}
+  .aloc-controls{grid-template-columns:1fr}
+  .aloc-search-btn{grid-column:auto;width:100%}
+  .cbt-header{height:auto;min-height:62px;flex-wrap:wrap;gap:9px;padding:10px 14px}
+  .cbt-session-label{margin-left:auto}
+  .cbt-progress{width:100%;margin-left:0}
+  .cbt-content{grid-template-columns:1fr;padding:0 12px;margin:14px auto}
+  .cbt-question-panel{min-height:0;padding:17px}
+  .cbt-question-body{margin:24px auto 18px}
+  .cbt-navigator{padding:14px}
+  .cbt-controls{flex-wrap:wrap;gap:9px}
+  .cbt-controls button{flex:1 1 130px}
+  .results-wrap{padding:0 14px}
+}
+@media(max-width:420px){
+  .workspace-main{padding-left:12px;padding-right:12px}
+  .workspace-heading h1{font-size:23px;letter-spacing:-.6px}
+  .selection-head{align-items:flex-start;flex-direction:column;gap:9px}
+  .subject-tile{padding:10px}
+  .cbt-prompt{font-size:17px}
+  .cbt-option{font-size:14px;padding:11px 12px}
+  .cbt-footer{gap:8px;flex-wrap:wrap}
+  .faq-list article p{font-size:12px}
+}
