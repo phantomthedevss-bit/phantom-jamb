@@ -297,8 +297,8 @@ function App() {
     }
     const questionSet = examMode === 'full'
       ? required.flatMap(([subject,count])=>getSubjectQuestions(subject,count))
-      : ['Use of English',...selectedSubjects].flatMap(subject=>getSubjectQuestions(subject,4));
-    if (questionSet.length < (examMode === 'full' ? 180 : 16)) {
+      : ['Use of English',...selectedSubjects].flatMap(subject=>getSubjectQuestions(subject,10));
+    if (questionSet.length < (examMode === 'full' ? 180 : 40)) {
       notify('There are not enough questions for this subject combination yet.','error');
       return;
     }
@@ -307,7 +307,7 @@ function App() {
     setAnswers({});
     setFlagged([]);
     setCurrent(0);
-    setSecondsLeft(examMode === 'full' ? 7200 : 1200);
+    setSecondsLeft(examMode === 'full' ? 7200 : 2400);
     setStartedAt(Date.now());
     setSubmitOpen(false);
     navigate('exam');
@@ -634,9 +634,9 @@ function App() {
           {page==='practice'&&<>
             <div className="workspace-heading"><div><span className="eyebrow">PRACTICE HUB</span><h1>Build your next session.</h1><p>Use of English is compulsory. Select three other subjects.</p></div><div className="selection-counter"><b>{selectedSubjects.length}<i>/3</i></b><span>SUBJECTS SELECTED</span></div></div>
             <section className="subject-selection"><div className="selection-head"><div><h2>Choose your subject combination</h2><p>Choose exactly three subjects from the list.</p></div><span className="compulsory-chip"><CheckCircle2 size={14}/> Use of English included</span></div><div className="subject-grid">{otherSubjects.map((subject,index)=><button key={subject} className={'subject-tile '+(selectedSubjects.includes(subject)?'selected':'')} onClick={()=>toggleSubject(subject)}><span className="subject-index">{selectedSubjects.includes(subject)?<Check size={15}/>:String(index+1).padStart(2,'0')}</span><b>{subject}</b><small>{subjectCounts[subject]||0} questions in bank</small></button>)}</div></section>
-            <div className="test-mode-grid"><article className="test-mode-card recommended"><div className="mode-card-top"><span className="mode-chip">RECOMMENDED</span><div className="mode-card-icon"><Play/></div></div><h3>Quick practice</h3><p>A shorter session to learn the exam interface and practise with the available sample bank.</p><div className="mode-details"><span><BookOpen size={14}/> 16 questions</span><span><Clock3 size={14}/> 20 minutes</span></div><button className="primary-btn full-btn" onClick={()=>beginExam('practice')} disabled={selectedSubjects.length!==3}>Start quick practice <ArrowRight size={15}/></button></article>
+            <div className="test-mode-grid"><article className="test-mode-card recommended"><div className="mode-card-top"><span className="mode-chip">RECOMMENDED</span><div className="mode-card-icon"><Play/></div></div><h3>Quick practice</h3><p>A focused session with ten questions from each of your four selected subjects.</p><div className="mode-details"><span><BookOpen size={14}/> 40 questions</span><span><Clock3 size={14}/> 40 minutes</span></div><button className="primary-btn full-btn" onClick={()=>beginExam('practice')} disabled={selectedSubjects.length!==3}>Start quick practice <ArrowRight size={15}/></button></article>
               <article className="test-mode-card"><div className="mode-card-top"><span className="mode-chip neutral">FULL EXAM FORMAT</span><div className="mode-card-icon dark"><GraduationCap/></div></div><h3>Full UTME mock</h3><p>Exam-length practice using the 180-question, 120-minute structure.</p><div className="mode-details"><span><BookOpen size={14}/> 180 questions</span><span><Clock3 size={14}/> 120 minutes</span></div><button className="secondary-btn full-btn" onClick={()=>beginExam('full')} disabled={selectedSubjects.length!==3}>Check full mock readiness <ArrowRight size={15}/></button><small className="mode-footnote">Needs 60 English questions + 40 per selected subject.</small></article></div>
-            <div className="question-source-note"><ShieldCheck size={18}/><div><b>Question source transparency</b><p>The starter bank contains original practice questions. It does not claim to be an official JAMB past-question collection. Only add past questions you have permission to distribute.</p></div></div>
+            <div className="question-source-note"><ShieldCheck size={18}/><div><b>Question source transparency</b><p>The bank includes original UTME-style practice questions written for PHANTOM CBT. They are not official JAMB past questions. Source papers remain separately labelled in the resource library.</p></div></div>
             <section className="past-question-library">
               <div className="past-library-heading">
                 <div><span className="eyebrow">PAST QUESTION RESOURCES</span><h2>Study with the source papers.</h2><p>Open the subject PDFs from MySchoolGist. Files with answer keys are labelled below; question-only PDFs are provided for revision, not scored CBT marking.</p></div>
