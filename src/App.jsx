@@ -13,7 +13,7 @@ import { starterQuestions, otherSubjects } from './data/questions';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://phantom-jamb.vercel.app').replace(/\\/+$/, '');
+const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://phantom-jamb.vercel.app';
 const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const OWNER_CREDIT = 'Made by Oreoluwa (phantomoxo4)';
 const LOCAL_ATTEMPTS_KEY = 'phantom-jamb-v2-attempts';
@@ -39,7 +39,7 @@ const pageFromPath = (path) => {
 };
 
 const pathFromPage = (page, authMode) => {
-  if (page === 'auth') return authMode === 'signup' ? '/register' : authMode === 'verify' ? '/verify-phone' : '/login';
+  if (page === 'auth') return authMode === 'signup' ? '/register' : '/login';
   return ({
     home:'/', dashboard:'/dashboard', practice:'/practice', exam:'/exam',
     results:'/results', result:'/results/review', account:'/account',
@@ -78,7 +78,7 @@ function Toast({ value, onClose }) {
 function App() {
   const [session, setSession] = useState(null);
   const [page, setPage] = useState(() => pageFromPath(window.location.pathname));
-  const [authMode, setAuthMode] = useState(() => window.location.pathname === '/register' ? 'signup' : window.location.pathname === '/verify-phone' ? 'verify' : 'login');
+  const [authMode, setAuthMode] = useState(() => window.location.pathname === '/register' ? 'signup' : 'login');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
