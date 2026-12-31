@@ -4,7 +4,7 @@ import {
   ArrowRight, ArrowLeft, BookOpen, Check, ChevronDown, ChevronLeft, ChevronRight,
   CircleHelp, Clock3, GraduationCap, LayoutDashboard, LogIn, LogOut, Menu,
   ShieldCheck, Sparkles, Target, Trophy, UserRound, X, Flag, CheckCircle2,
-  Play, RotateCcw, Eye, EyeOff, Mail, Phone, Chrome, BarChart3,
+  Play, RotateCcw, Eye, EyeOff, BarChart3,
   CalendarDays, BookMarked, AlertCircle, LoaderCircle, ListChecks, Home,
   Settings, LockKeyhole, TimerReset, Flame, ChartNoAxesCombined, NotebookPen,
   CircleDot, CircleCheck, BookOpenCheck, ArrowUpRight, House, ChevronRight as Right
@@ -13,6 +13,7 @@ import { starterQuestions, otherSubjects } from './data/questions';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://phantom-jamb.vercel.app').replace(/\\/+$/, '');
 const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const OWNER_CREDIT = 'Made by Oreoluwa (phantomoxo4)';
 const LOCAL_ATTEMPTS_KEY = 'phantom-jamb-v2-attempts';
@@ -81,12 +82,9 @@ function App() {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
-  const [otp, setOtp] = useState('');
-  const [pendingPhone, setPendingPhone] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState(null);
-  const [googleHelp, setGoogleHelp] = useState(false);
   const [bank, setBank] = useState(starterQuestions);
   const [attempts, setAttempts] = useState(readLocalAttempts);
   const [selectedSubjects, setSelectedSubjects] = useState(['Mathematics','Biology','Chemistry']);
@@ -201,97 +199,54 @@ function App() {
 
   const startAuth = (nextMode='login') => {
     setAuthMode(nextMode);
-    setGoogleHelp(false);
     navigate('auth', nextMode === 'signup' ? '/register' : '/login');
   };
 
   const authenticate = async (event) => {
     event.preventDefault();
-    if (!supabase) return notify('Account services are not connected. Add the Supabase URL and publishable key to Vercel first.','error');
-    if (!identifier.trim()) return notify('Enter your email address or phone number.','error');
+    if (!supabase) return notify('Account services are not connected. Please check the deployment settings.','error');
+    const value = identifier.trim().toLowerCase();
+    if (!value || !value.includes('@')) return notify('Enter a valid email address.','error');
     if (password.length < 6) return notify('Use a password with at least 6 characters.','error');
     setBusy(true);
     try {
-      const value = identifier.trim();
-      const isEmail = value.includes('@');
       if (authMode === 'signup') {
         if (!fullName.trim()) throw new Error('Enter your name to create your account.');
-        const credentials = isEmail
-          ? {email:value,password,options:{data:{full_name:fullName.trim()}}}
-          : {phone:value,password,options:{data:{full_name:fullName.trim()}}};
-        const {data,error} = await supabase.auth.signUp(credentials);
+        const {data,error} = await supabase.auth.signUp({
+          email:value,
+          password,
+          options:{
+            data:{full_name:fullName.trim()},
+            emailRedirectTo:`${SITE_URL}/dashboard`
+          }
+        });
         if (error) throw error;
-        if (!isEmail && data?.user && !data.session) {
-          setPendingPhone(value);
-          setAuthMode('verify');
-          navigate('auth','/verify-phone');
-          notify('A verification code was sent to your phone number.','success');
-        } else if (!data.session) {
+        if (!data.session) {
           setAuthMode('login');
-          notify('Account created. Check your email for the confirmation link before signing in.','success');
+          navigate('auth','/login');
+          notify('Account created. Check your email for the Phantom JAMB confirmation link.','success');
         } else {
           navigate('dashboard');
           notify('Your Phantom CBT account is ready. Welcome!','success');
         }
       } else {
-        const {error} = await supabase.auth.signInWithPassword(isEmail ? {email:value,password} : {phone:value,password});
+        const {error} = await supabase.auth.signInWithPassword({email:value,password});
         if (error) throw error;
         navigate('dashboard');
         notify('You are signed in. Welcome back.','success');
       }
     } catch(error) {
-      const message = String(error?.message || '');
-      if (message.toLowerCase().includes('phone') && message.toLowerCase().includes('disabled')) {
-        notify('Phone sign-in is not enabled in Supabase yet. Enable Phone and configure an SMS provider.','error');
-      } else {
-        notify(message || 'Sign-in could not be completed. Please try again.','error');
-      }
-    } finally { setBusy(false); }
-  };
-
-  const verifyPhone = async (event) => {
-    event.preventDefault();
-    if (!supabase || !pendingPhone) return;
-    setBusy(true);
-    try {
-      const {error} = await supabase.auth.verifyOtp({phone:pendingPhone,token:otp,type:'sms'});
-      if (error) throw error;
-      navigate('dashboard');
-      notify('Phone verified. Your account is ready.','success');
-    } catch(error) {
-      notify(error.message || 'That verification code could not be confirmed.','error');
-    } finally { setBusy(false); }
-  };
-
-  const googleSignIn = async () => {
-    if (!supabase) return notify('Account services are not connected. Add the Supabase environment variables to Vercel.','error');
-    setBusy(true);
-    setGoogleHelp(false);
-    try {
-      const {error} = await supabase.auth.signInWithOAuth({
-        provider:'google',
-        options:{redirectTo:window.location.origin}
-      });
-      if (error) throw error;
-    } catch(error) {
-      const message = String(error?.message || '');
-      if (/provider is not enabled|unsupported provider/i.test(message)) {
-        setGoogleHelp(true);
-        notify('Google sign-in is switched off in Supabase. Follow the setup note below the button.','error');
-      } else if (/redirect|url/i.test(message)) {
-        setGoogleHelp(true);
-        notify('Check the allowed redirect URLs in Supabase Authentication settings.','error');
-      } else {
-        notify(message || 'Google sign-in could not be started.','error');
-      }
-    } finally { setBusy(false); }
+      notify(error.message || 'Sign-in could not be completed. Please try again.','error');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const sendPasswordReset = async () => {
     if (!supabase) return notify('Account services are not connected yet.','error');
     if (!identifier.includes('@')) return notify('Enter the email address on your account to reset your password.','error');
     setBusy(true);
-    const {error} = await supabase.auth.resetPasswordForEmail(identifier.trim(),{redirectTo:window.location.origin});
+    const {error} = await supabase.auth.resetPasswordForEmail(identifier.trim(),{redirectTo:`${SITE_URL}/login`});
     setBusy(false);
     notify(error ? error.message : 'Password reset email sent. Check your inbox.',error?'error':'success');
   };
@@ -461,32 +416,20 @@ function App() {
     </section>
     <section className="auth-form-side">
       <div className="auth-card">
-        {authMode==='verify' ? <>
-          <div className="auth-badge"><Phone size={16}/></div><span className="eyebrow">PHONE VERIFICATION</span>
-          <h2>Check your messages.</h2><p className="muted">Enter the verification code sent to <b>{pendingPhone}</b>.</p>
-          <form className="form-stack" onSubmit={verifyPhone}><label>Verification code</label><input value={otp} onChange={event=>setOtp(event.target.value)} placeholder="Enter your OTP" inputMode="numeric" required/><button className="primary-btn full-btn" disabled={busy}>{busy?'Verifying…':'Verify number'}<ArrowRight size={16}/></button></form>
-        </> : <>
+        <>
           <div className="auth-topline"><span className="eyebrow">{authMode==='signup'?'GET STARTED':'WELCOME BACK'}</span><span className="secure-label"><LockKeyhole size={12}/> SECURE SIGN-IN</span></div>
           <h2>{authMode==='signup'?'Create your account':'Sign in to Phantom'}</h2>
           <p className="muted">{authMode==='signup'?'Keep your exam history and progress in one place.':'Your preparation dashboard is right where you left it.'}</p>
-          <button className="google-button" onClick={googleSignIn} disabled={busy}><Chrome size={17}/> Continue with Google</button>
-          {googleHelp && <div className="provider-help">
-            <b>Google sign-in is not enabled yet.</b>
-            <p>In Supabase, open <strong>Authentication → Sign In / Providers → Google</strong>, enable Google and enter the OAuth Client ID and Client Secret.</p>
-            <p>Google Cloud redirect URI:</p>
-            <code>https://bmtvkpugazahzujxnrzc.supabase.co/auth/v1/callback</code>
-            <a href="https://supabase.com/dashboard/project/bmtvkpugazahzujxnrzc/auth/providers" target="_blank" rel="noreferrer">Open Supabase provider settings <ArrowUpRight size={13}/></a>
-          </div>}
-          <div className="divider"><span>OR USE EMAIL / PHONE</span></div>
+          <div className="divider"><span>SECURE EMAIL SIGN-IN</span></div>
           <form className="form-stack" onSubmit={authenticate}>
             {authMode==='signup' && <><label>Your name</label><input value={fullName} onChange={event=>setFullName(event.target.value)} placeholder="Enter your full name" autoComplete="name" required/> </>}
-            <label>Email address or phone number</label>
-            <input value={identifier} onChange={event=>setIdentifier(event.target.value)} placeholder="name@example.com or +234…" autoComplete="username" required/>
+            <label>Email address</label>
+            <input type="email" value={identifier} onChange={event=>setIdentifier(event.target.value)} placeholder="name@example.com" autoComplete="username" required/>
             <div className="label-line"><label>Password</label>{authMode==='login'&&<button type="button" className="inline-link" onClick={sendPasswordReset}>Forgot password?</button>}</div>
             <div className="password-input"><input type={showPassword?'text':'password'} value={password} onChange={event=>setPassword(event.target.value)} placeholder="At least 6 characters" autoComplete={authMode==='signup'?'new-password':'current-password'} required/><button type="button" onClick={()=>setShowPassword(value=>!value)} aria-label="Toggle password visibility">{showPassword?<EyeOff size={16}/>:<Eye size={16}/>}</button></div>
             <button className="primary-btn full-btn" disabled={busy}>{busy?<><LoaderCircle className="spin" size={16}/> Please wait…</>:authMode==='signup'?'Create my account':'Sign in'}<ArrowRight size={16}/></button>
           </form>
-          <p className="auth-switch">{authMode==='signup'?'Already have an account?':'New here?'} <button onClick={()=>{const next=authMode==='signup'?'login':'signup';setAuthMode(next);setGoogleHelp(false);navigate('auth',next==='signup'?'/register':'/login');}}>{authMode==='signup'?'Sign in':'Create an account'}</button></p>
+          <p className="auth-switch">{authMode==='signup'?'Already have an account?':'New here?'} <button onClick={()=>{const next=authMode==='signup'?'login':'signup';setAuthMode(next);navigate('auth',next==='signup'?'/register':'/login');}}>{authMode==='signup'?'Sign in':'Create an account'}</button></p>
           <p className="auth-footnote">Independent study platform. Your password is handled by Supabase Auth.</p>
         </>}
       </div>
@@ -600,7 +543,7 @@ function App() {
         <div className="faq-list">
           <article><b>How do I start a practice test?</b><p>Create an account or sign in, open Practice, choose three other subjects and start Quick Practice.</p></article>
           <article><b>Why is the full mock unavailable?</b><p>The full mock requires 60 Use of English questions and 40 questions for each of your three selected subjects. The current starter bank is smaller.</p></article>
-          <article><b>Why is Google sign-in not working?</b><p>Google must be enabled in Supabase Authentication, with a Google OAuth Client ID, Client Secret and the Supabase callback URL configured.</p><a href="https://supabase.com/dashboard/project/bmtvkpugazahzujxnrzc/auth/providers" target="_blank" rel="noreferrer">Open provider settings <ArrowUpRight size={13}/></a></article>
+          <article><b>Why should my confirmation link return to Phantom JAMB?</b><p>Phantom JAMB requests its own dashboard URL when an account is created. The Phantom URL must also be listed under Supabase Authentication → URL Configuration → Redirect URLs.</p><a href="https://supabase.com/dashboard/project/bmtvkpugazahzujxnrzc/auth/url-configuration" target="_blank" rel="noreferrer">Open redirect settings <ArrowUpRight size={13}/></a></article>
           <article><b>Are all questions official JAMB past questions?</b><p>No. The starter bank contains original practice questions. Only question materials authorised for distribution should be added and labelled as past questions.</p></article>
           <article><b>Can I use Phantom CBT on my phone?</b><p>Yes. The site layout adapts to mobile and desktop screens.</p></article>
         </div>
