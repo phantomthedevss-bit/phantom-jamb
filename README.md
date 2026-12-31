@@ -55,3 +55,12 @@ Required environment variables:
 - `VITE_SITE_URL`
 
 This is an independent preparation tool and is not affiliated with or endorsed by JAMB.
+
+## ALOC historical-question integration
+The Practice Hub can search ALOC's JAMB historical question API. The browser calls the same-origin `/api/aloc/questions` Vercel function; the function validates the candidate's Supabase session and keeps the ALOC API key server-side.
+
+Set these **server-side Vercel Environment Variables** for Production (and Preview if needed):
+- `ALOC_API_KEY` — use a newly rotated ALOC key; never commit it or expose it with a `VITE_` prefix.
+- `ALOC_BASE_URL` — `https://dev.aloc.com.ng/api/v1`
+
+Each explicit search consumes 1 ALOC credit and returns up to 15 questions. The app does not search automatically. Retrieved questions are kept in the current browser session and are not copied into the permanent question bank. Sign-in is required.

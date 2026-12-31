@@ -114,6 +114,13 @@ function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [bankLoading, setBankLoading] = useState(false);
   const [profileName, setProfileName] = useState('');
+  const [alocSubject, setAlocSubject] = useState('Use of English');
+  const [alocYear, setAlocYear] = useState('');
+  const [alocQuestions, setAlocQuestions] = useState([]);
+  const [alocLoading, setAlocLoading] = useState(false);
+  const [alocNextCursor, setAlocNextCursor] = useState(null);
+  const [alocLastQuery, setAlocLastQuery] = useState(null);
+  const [alocInfo, setAlocInfo] = useState(null);
 
   const navigate = useCallback((nextPage, explicitPath) => {
     setPage(nextPage);
@@ -202,10 +209,17 @@ function App() {
 
   const userName = profileName || session?.user?.user_metadata?.full_name || session?.user?.email?.split('@')[0] || session?.user?.phone || 'Candidate';
   const signedIn = Boolean(session?.user);
-  const subjectCounts = useMemo(() => bank.reduce((acc,q) => {
+  const questionPool = useMemo(() => {
+    const unique = new Map();
+    [...bank,...alocQuestions].forEach(question => {
+      if (question?.id) unique.set(question.id,question);
+    });
+    return [...unique.values()];
+  },[bank,alocQuestions]);
+  const subjectCounts = useMemo(() => questionPool.reduce((acc,q) => {
     acc[q.subject] = (acc[q.subject] || 0) + 1;
     return acc;
-  },{}),[bank]);
+  },{}),[questionPool]);
   const completedCount = examQuestions.filter((_,index)=>Boolean(answers[index])).length;
   const averageScore = attempts.length ? Math.round(attempts.reduce((sum,item)=>sum+(item.total ? item.score/item.total*100 : 0),0)/attempts.length) : 0;
   const bestScore = attempts.length ? Math.max(...attempts.map(item=>item.total ? Math.round(item.score/item.total*100) : 0)) : 0;
@@ -283,7 +297,63 @@ function App() {
     });
   };
 
-  const getSubjectQuestions = (subject,count) => shuffle(bank.filter(item=>item.subject===subject)).slice(0,count);
+  const fetchAlocQuestions = async (loadMore=false) => {
+    if (!session?.access_token) {
+      notify('Sign in to search ALOC historical questions.','error');
+      return;
+    }
+    if (loadMore && (!alocNextCursor || !alocLastQuery)) return;
+    const query = loadMore ? alocLastQuery : {
+      subject:alocSubject,
+      year:alocYear.trim() ? Number(alocYear) : null
+    };
+    if (!loadMore && query.year !== null && (!Number.isInteger(query.year) || query.year < 1990 || query.year > 2030)) {
+      notify('Enter a valid examination year between 1990 and 2030.','error');
+      return;
+    }
+    setAlocLoading(true);
+    try {
+      const response = await fetch('/api/aloc/questions',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'Authorization':`Bearer ${session.access_token}`
+        },
+        body:JSON.stringify({
+          subject:query.subject,
+          year:query.year,
+          cursor:loadMore ? alocNextCursor : null,
+          limit:15
+        })
+      });
+      const payload = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(payload.error || 'ALOC question search failed. Please try again.');
+      const incoming = Array.isArray(payload.questions) ? payload.questions : [];
+      setAlocQuestions(previous => {
+        const known = new Set(previous.map(item=>item.id));
+        return [...previous,...incoming.filter(item=>item?.id && !known.has(item.id))];
+      });
+      if (!loadMore) setAlocLastQuery(query);
+      setAlocNextCursor(payload.pagination?.nextCursor || null);
+      setAlocInfo({
+        subject:query.subject,
+        year:query.year || null,
+        creditsUsed:payload.meta?.creditsUsed ?? 1,
+        returned:incoming.length
+      });
+      if (incoming.length) {
+        notify(`Added ${incoming.length} ALOC historical question${incoming.length===1?'':'s'} to your practice pool.`,'success');
+      } else {
+        notify('ALOC returned no new questions for that filter. Try another year or subject.','info');
+      }
+    } catch(error) {
+      notify(error.message || 'Could not connect to ALOC. Please try again.','error');
+    } finally {
+      setAlocLoading(false);
+    }
+  };
+
+  const getSubjectQuestions = (subject,count) => shuffle(questionPool.filter(item=>item.subject===subject)).slice(0,count);
 
   const beginExam = (examMode) => {
     if (selectedSubjects.length !== 3) return notify('Choose exactly three other subjects. Use of English is compulsory.','error');
@@ -636,7 +706,24 @@ function App() {
             <section className="subject-selection"><div className="selection-head"><div><h2>Choose your subject combination</h2><p>Choose exactly three subjects from the list.</p></div><span className="compulsory-chip"><CheckCircle2 size={14}/> Use of English included</span></div><div className="subject-grid">{otherSubjects.map((subject,index)=><button key={subject} className={'subject-tile '+(selectedSubjects.includes(subject)?'selected':'')} onClick={()=>toggleSubject(subject)}><span className="subject-index">{selectedSubjects.includes(subject)?<Check size={15}/>:String(index+1).padStart(2,'0')}</span><b>{subject}</b><small>{subjectCounts[subject]||0} questions in bank</small></button>)}</div></section>
             <div className="test-mode-grid"><article className="test-mode-card recommended"><div className="mode-card-top"><span className="mode-chip">RECOMMENDED</span><div className="mode-card-icon"><Play/></div></div><h3>Quick practice</h3><p>A focused session with ten questions from each of your four selected subjects.</p><div className="mode-details"><span><BookOpen size={14}/> 40 questions</span><span><Clock3 size={14}/> 40 minutes</span></div><button className="primary-btn full-btn" onClick={()=>beginExam('practice')} disabled={selectedSubjects.length!==3}>Start quick practice <ArrowRight size={15}/></button></article>
               <article className="test-mode-card"><div className="mode-card-top"><span className="mode-chip neutral">FULL EXAM FORMAT</span><div className="mode-card-icon dark"><GraduationCap/></div></div><h3>Full UTME mock</h3><p>Exam-length practice using the 180-question, 120-minute structure.</p><div className="mode-details"><span><BookOpen size={14}/> 180 questions</span><span><Clock3 size={14}/> 120 minutes</span></div><button className="secondary-btn full-btn" onClick={()=>beginExam('full')} disabled={selectedSubjects.length!==3}>Check full mock readiness <ArrowRight size={15}/></button><small className="mode-footnote">Needs 60 English questions + 40 per selected subject.</small></article></div>
-            <div className="question-source-note"><ShieldCheck size={18}/><div><b>Question source transparency</b><p>The bank includes original UTME-style practice questions written for PHANTOM CBT. They are not official JAMB past questions. Source papers remain separately labelled in the resource library.</p></div></div>
+            <div className="question-source-note"><ShieldCheck size={18}/><div><b>Question source transparency</b><p>The bank includes original UTME-style practice questions written for PHANTOM CBT. They are not official JAMB past questions. ALOC questions are separately identified as historical questions supplied by ALOC.</p></div></div>
+            <section className="aloc-panel">
+              <div className="aloc-panel-heading">
+                <div><span className="eyebrow">CONNECTED QUESTION SOURCE</span><h2>Search ALOC JAMB questions.</h2><p>Find historical questions by subject and optional year. Retrieved questions are added to your current practice pool.</p></div>
+                <span className="past-library-credit">ALOC API</span>
+              </div>
+              <div className="aloc-controls">
+                <label className="aloc-field"><span>Subject</span><select value={alocSubject} onChange={event=>setAlocSubject(event.target.value)}><option>Use of English</option>{otherSubjects.map(subject=><option key={subject}>{subject}</option>)}</select></label>
+                <label className="aloc-field"><span>Year (optional)</span><input type="number" min="1990" max="2030" inputMode="numeric" placeholder="Any available year" value={alocYear} onChange={event=>setAlocYear(event.target.value)}/></label>
+                <button className="primary-btn aloc-search-btn" onClick={()=>fetchAlocQuestions(false)} disabled={alocLoading}>{alocLoading?'Searching ALOC…':'Find historical questions'} <ArrowRight size={15}/></button>
+              </div>
+              <div className="aloc-status" role="status">
+                <span><b>{alocQuestions.length}</b> ALOC questions added to this browser session</span>
+                {alocInfo&&<span>Last search: {alocInfo.subject}{alocInfo.year? ` · ${alocInfo.year}`:''} · {alocInfo.creditsUsed} credit used</span>}
+                {alocNextCursor&&<button className="inline-link" onClick={()=>fetchAlocQuestions(true)} disabled={alocLoading}>{alocLoading?'Loading…':'Load more from last search'}</button>}
+              </div>
+              <p className="aloc-note">Each search request uses 1 ALOC credit and returns up to 15 questions. Searches run only when you press the button. You must be signed in. Your ALOC key stays on the server and is never sent to the browser.</p>
+            </section>
             <section className="past-question-library">
               <div className="past-library-heading">
                 <div><span className="eyebrow">PAST QUESTION RESOURCES</span><h2>Study with the source papers.</h2><p>Open the subject PDFs from MySchoolGist. Files with answer keys are labelled below; question-only PDFs are provided for revision, not scored CBT marking.</p></div>
