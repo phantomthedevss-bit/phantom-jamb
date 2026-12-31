@@ -16,6 +16,20 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://phantom-jamb.vercel.app';
 const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 const OWNER_CREDIT = 'Made by Oreoluwa (phantomoxo4)';
+
+const pastQuestionDownloads = [
+  {subject:'Use of English',type:'Questions + answers',url:'https://myschoolgist.com/wp-content/uploads/2024/11/Use-of-English-JAMB-Past-Questions-And-Answers.pdf'},
+  {subject:'Biology',type:'Questions + answers',url:'https://myschoolgist.com/wp-content/uploads/2024/11/JAMB-Biology-Past-Questions-and-Answers.pdf'},
+  {subject:'Chemistry',type:'Questions PDF',url:'https://myschoolgist.com/wp-content/uploads/2024/11/CHEMISTRY-JAMB-Past-Questions.pdf'},
+  {subject:'Christian Religious Studies',type:'Questions PDF',url:'https://myschoolgist.com/wp-content/uploads/2024/11/CRK-JAMB-Past-Questions.pdf'},
+  {subject:'Commerce',type:'Questions PDF',url:'https://myschoolgist.com/wp-content/uploads/2024/11/COMMERCE-JAMB-Past-Questions.pdf'},
+  {subject:'Economics',type:'Questions + answers',url:'https://myschoolgist.com/wp-content/uploads/2024/11/JAMB-Economics-Past-Questions-and-Answers.pdf'},
+  {subject:'Government',type:'Questions + answers',url:'https://myschoolgist.com/wp-content/uploads/2024/11/Government-JAMB-Past-Questions-And-Answers.pdf'},
+  {subject:'Literature-in-English',type:'Questions + answers',url:'https://myschoolgist.com/wp-content/uploads/2024/11/Literature-In-English-JAMB-Past-Questions-and-Answers.pdf'},
+  {subject:'Mathematics',type:'Questions PDF',url:'https://myschoolgist.com/wp-content/uploads/2024/11/MATHEMATICS-JAMB-Past-Questions.pdf'},
+  {subject:'Physics',type:'Questions PDF',url:'https://myschoolgist.com/wp-content/uploads/2024/11/Physics-JAMB-Past-Questions.pdf'},
+  {subject:'Principles of Accounts',type:'Questions PDF',url:'https://myschoolgist.com/wp-content/uploads/2024/11/Principles-of-Accounts-JAMB-Past-Questions.pdf'}
+];
 const LOCAL_ATTEMPTS_KEY = 'phantom-jamb-v2-attempts';
 
 const shuffle = (items) => [...items].sort(() => Math.random() - 0.5);
@@ -623,6 +637,20 @@ function App() {
             <div className="test-mode-grid"><article className="test-mode-card recommended"><div className="mode-card-top"><span className="mode-chip">RECOMMENDED</span><div className="mode-card-icon"><Play/></div></div><h3>Quick practice</h3><p>A shorter session to learn the exam interface and practise with the available sample bank.</p><div className="mode-details"><span><BookOpen size={14}/> 16 questions</span><span><Clock3 size={14}/> 20 minutes</span></div><button className="primary-btn full-btn" onClick={()=>beginExam('practice')} disabled={selectedSubjects.length!==3}>Start quick practice <ArrowRight size={15}/></button></article>
               <article className="test-mode-card"><div className="mode-card-top"><span className="mode-chip neutral">FULL EXAM FORMAT</span><div className="mode-card-icon dark"><GraduationCap/></div></div><h3>Full UTME mock</h3><p>Exam-length practice using the 180-question, 120-minute structure.</p><div className="mode-details"><span><BookOpen size={14}/> 180 questions</span><span><Clock3 size={14}/> 120 minutes</span></div><button className="secondary-btn full-btn" onClick={()=>beginExam('full')} disabled={selectedSubjects.length!==3}>Check full mock readiness <ArrowRight size={15}/></button><small className="mode-footnote">Needs 60 English questions + 40 per selected subject.</small></article></div>
             <div className="question-source-note"><ShieldCheck size={18}/><div><b>Question source transparency</b><p>The starter bank contains original practice questions. It does not claim to be an official JAMB past-question collection. Only add past questions you have permission to distribute.</p></div></div>
+            <section className="past-question-library">
+              <div className="past-library-heading">
+                <div><span className="eyebrow">PAST QUESTION RESOURCES</span><h2>Study with the source papers.</h2><p>Open the subject PDFs from MySchoolGist. Files with answer keys are labelled below; question-only PDFs are provided for revision, not scored CBT marking.</p></div>
+                <span className="past-library-credit">SOURCE: MYSCHOOLGIST</span>
+              </div>
+              <div className="past-question-grid">
+                {pastQuestionDownloads.map(item=><a className="past-question-card" href={item.url} target="_blank" rel="noreferrer" key={item.subject}>
+                  <span className="past-question-icon"><BookOpen size={17}/></span>
+                  <span className="past-question-copy"><b>{item.subject}</b><small>{item.type}</small></span>
+                  <ArrowUpRight size={15}/>
+                </a>)}
+              </div>
+              <p className="past-library-note">PHANTOM CBT is independent and is not affiliated with JAMB or MySchoolGist. Past-paper questions will only appear in scored sessions after their question text, options and answer keys have been checked.</p>
+            </section>
           </>}
           {page==='results'&&<>
             <div className="workspace-heading"><div><span className="eyebrow">YOUR PERFORMANCE</span><h1>Every attempt moves you forward.</h1><p>Review saved scores and track your progress over time.</p></div></div>
