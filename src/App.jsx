@@ -41,7 +41,7 @@ function Brand({ compact=false }) {
 function OwnerSignature({ light=false }) {
   return <div className={'owner-signature'+(light?' light':'')}>
     <span className="owner-mark">P.</span>
-    <span><b>MADE BY OREOLUWA</b><small>PHANTOMOXO4</small></span>
+    <span><b>MADE BY OREOLUWA</b><small>(PHANTOMOXO4)</small></span>
   </div>;
 }
 
