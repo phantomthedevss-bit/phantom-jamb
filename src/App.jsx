@@ -374,7 +374,7 @@ function App() {
     <Brand/>
     <nav className={mobileMenu?'nav open':'nav'}>
       <button className={page==='home'?'active':''} onClick={()=>{setPage('home');setMobileMenu(false);}}>Home</button>
-      <button onClick={()=>{setPage(signedIn?'practice':'home');setMobileMenu(false);}}>How it works</button>
+      <button onClick={()=>{setMobileMenu(false);document.getElementById('features')?.scrollIntoView({behavior:'smooth'});}}>How it works</button>
       <button onClick={()=>{setPage(signedIn?'results':'home');setMobileMenu(false);}}>Results</button>
     </nav>
     <div className="header-right">
@@ -433,7 +433,7 @@ function App() {
     </section>
   </main>;
 
-  if (page==='auth') return <><AuthScreen/><Toast value={toast} onClose={()=>setToast(null)}/></>;
+  if (page==='auth') return <>{AuthScreen()}<Toast value={toast} onClose={()=>setToast(null)}/></>;
 
   if (page==='exam') {
     const question = examQuestions[current];
