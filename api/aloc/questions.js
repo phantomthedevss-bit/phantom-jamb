@@ -28,7 +28,7 @@ function optionText(options, letter, index) {
 function answerLetter(value, options) {
   const raw = String(value ?? '').trim();
   const upper = raw.toUpperCase();
-  const direct = upper.match(/^(?:OPTION[_\\s-]*)?([A-D])$/);
+  const direct = upper.match(/^(?:OPTION[_\s-]*)?([A-D])$/);
   if (direct) return direct[1];
   const numeric = Number(raw);
   if (Number.isInteger(numeric) && numeric >= 1 && numeric <= 4) return LETTERS[numeric - 1];
@@ -74,11 +74,11 @@ export default async function handler(req,res) {
   }
 
   const apiKey = process.env.ALOC_API_KEY;
-  const baseUrl = (process.env.ALOC_BASE_URL || 'https://dev.aloc.com.ng/api/v1').replace(/\\/+$/,'');
+  const baseUrl = (process.env.ALOC_BASE_URL || 'https://dev.aloc.com.ng/api/v1').replace(/\/+$/,'');
   if (!apiKey) return res.status(503).json({error:'ALOC is not configured yet. Add ALOC_API_KEY to the Vercel server environment.'});
 
   const authorization = req.headers.authorization || '';
-  if (!/^Bearer\\s+[^\\s]+$/i.test(authorization)) {
+  if (!/^Bearer\s+[^\s]+$/i.test(authorization)) {
     return res.status(401).json({error:'Sign in to search ALOC questions.'});
   }
 
@@ -89,7 +89,7 @@ export default async function handler(req,res) {
   }
 
   try {
-    const authResponse = await fetch(`${supabaseUrl.replace(/\\/+$/,'')}/auth/v1/user`,{
+    const authResponse = await fetch(`${supabaseUrl.replace(/\/+$/,'')}/auth/v1/user`,{
       headers:{apikey:supabaseAnonKey,Authorization:authorization}
     });
     if (!authResponse.ok) return res.status(401).json({error:'Your sign-in session is invalid or has expired. Sign in again.'});
